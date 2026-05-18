@@ -1,0 +1,2357 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aprende guitarra desde cero con Simón Mejías. Método 100% práctico, flexible y con soporte continuo. ¡Empieza hoy!" />
+  <title>Aprende Guitarra con Simón Mejías | Curso Online</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ================================================================
+       RESET & BASE
+    ================================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-deep:      #0d1b22;
+      --bg-dark:      #1a252f;
+      --bg-card:      #1f3040;
+      --bg-card-alt:  #243545;
+      --accent:       #e67e22;
+      --accent-light: #f39c12;
+      --accent-hover: #cf6d17;
+      --text-primary: #f0ede8;
+      --text-muted:   #a0aab5;
+      --text-dark:    #0d1b22;
+      --gold:         #d4a853;
+      --success:      #27ae60;
+      --error:        #e74c3c;
+      --border:       rgba(230,126,34,0.25);
+      --shadow:       0 8px 32px rgba(0,0,0,0.45);
+      --radius:       12px;
+      --radius-sm:    8px;
+      --transition:   0.3s ease;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--bg-dark);
+      color: var(--text-primary);
+      line-height: 1.7;
+      font-size: 16px;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: 'Montserrat', sans-serif;
+      line-height: 1.25;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    /* ================================================================
+       UTILITY CLASSES
+    ================================================================ */
+    .container {
+      width: 100%;
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: rgba(230,126,34,0.15);
+      border: 1px solid var(--border);
+      color: var(--accent-light);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 4vw, 2.6rem);
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .section-title span { color: var(--accent); }
+
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      max-width: 640px;
+      margin-bottom: 48px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 16px 32px;
+      border-radius: 50px;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      border: none;
+      transition: all var(--transition);
+      text-transform: uppercase;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(230,126,34,0.45);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, var(--accent-hover) 0%, var(--accent) 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(230,126,34,0.55);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--accent);
+      border: 2px solid var(--accent);
+    }
+
+    .btn-outline:hover {
+      background: var(--accent);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ================================================================
+       NAVIGATION
+    ================================================================ */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(13, 27, 34, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(230,126,34,0.12);
+      transition: all var(--transition);
+    }
+
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 70px;
+    }
+
+    .nav-logo {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.35rem;
+      color: var(--text-primary);
+      letter-spacing: -0.02em;
+    }
+
+    .nav-logo span { color: var(--accent); }
+
+    .nav-links {
+      display: none;
+      list-style: none;
+      gap: 32px;
+    }
+
+    .nav-links a {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      transition: color var(--transition);
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    .nav-cta {
+      display: none;
+      padding: 10px 22px;
+      font-size: 0.82rem;
+    }
+
+    .nav-hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+      background: none;
+      border: none;
+    }
+
+    .nav-hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--text-primary);
+      border-radius: 2px;
+      transition: all var(--transition);
+    }
+
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 70px; left: 0; right: 0;
+      background: var(--bg-deep);
+      border-bottom: 1px solid var(--border);
+      padding: 24px 20px;
+      z-index: 999;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .mobile-menu.open { display: flex; }
+
+    .mobile-menu a {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--text-muted);
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: color var(--transition);
+    }
+
+    .mobile-menu a:hover { color: var(--accent); }
+
+    @media (min-width: 768px) {
+      .nav-links, .nav-cta { display: flex; }
+      .nav-hamburger { display: none; }
+      .mobile-menu { display: none !important; }
+    }
+
+    /* ================================================================
+       HERO
+    ================================================================ */
+    #hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      padding-top: 70px;
+      background: var(--bg-deep);
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 70% 50%, rgba(230,126,34,0.12) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 70% at 20% 80%, rgba(230,126,34,0.06) 0%, transparent 50%),
+        linear-gradient(160deg, #0d1b22 0%, #1a252f 50%, #0d1b22 100%);
+    }
+
+    /* Decorative string lines */
+    .hero-strings {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      opacity: 0.07;
+    }
+
+    .hero-strings::before,
+    .hero-strings::after {
+      content: '';
+      position: absolute;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      height: 1px;
+      width: 100%;
+    }
+
+    .hero-strings::before { top: 38%; }
+    .hero-strings::after  { top: 58%; }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(230,126,34,0.12);
+      border: 1px solid var(--border);
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-light);
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-badge i { font-size: 0.85rem; }
+
+    h1 {
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      font-weight: 900;
+      line-height: 1.1;
+      margin-bottom: 24px;
+      color: var(--text-primary);
+    }
+
+    h1 span { color: var(--accent); }
+
+    .hero-subtitle {
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--text-muted);
+      max-width: 580px;
+      margin-bottom: 36px;
+      line-height: 1.75;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 40px;
+    }
+
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 32px;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .stat-number {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      font-weight: 500;
+      letter-spacing: 0.04em;
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      display: none;
+      position: relative;
+    }
+
+    .hero-photo-wrap {
+      position: relative;
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .hero-photo-placeholder {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-deep) 100%);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: var(--text-muted);
+    }
+
+    .hero-photo-placeholder i {
+      font-size: 5rem;
+      color: var(--accent);
+      opacity: 0.6;
+    }
+
+    .hero-photo-placeholder p {
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      font-weight: 600;
+    }
+
+    .hero-glow {
+      position: absolute;
+      width: 300px; height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(230,126,34,0.18) 0%, transparent 70%);
+      bottom: -60px; right: -60px;
+      pointer-events: none;
+    }
+
+    @media (min-width: 900px) {
+      .hero-content { grid-template-columns: 1fr 1fr; }
+      .hero-visual { display: block; }
+    }
+
+    /* ================================================================
+       SECTION SHARED STYLES
+    ================================================================ */
+    section { padding: 96px 0; }
+
+    section:nth-child(even) { background: var(--bg-deep); }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+
+    .section-header .section-subtitle {
+      margin: 0 auto;
+    }
+
+    /* ================================================================
+       EL PROBLEMA
+    ================================================================ */
+    #problema {
+      background: var(--bg-deep);
+    }
+
+    .problema-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      margin-bottom: 48px;
+    }
+
+    .pain-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--bg-card);
+      border: 1px solid rgba(231, 76, 60, 0.15);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: border-color var(--transition);
+    }
+
+    .pain-card:hover {
+      border-color: rgba(231, 76, 60, 0.35);
+    }
+
+    .pain-icon {
+      flex-shrink: 0;
+      width: 44px; height: 44px;
+      background: rgba(231,76,60,0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #e74c3c;
+      font-size: 1.1rem;
+    }
+
+    .pain-card h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .pain-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .solution-block {
+      background: linear-gradient(135deg, rgba(230,126,34,0.12) 0%, rgba(243,156,18,0.08) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 40px 32px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .solution-block::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(230,126,34,0.06) 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .solution-block i {
+      font-size: 2.5rem;
+      color: var(--accent);
+      margin-bottom: 20px;
+    }
+
+    .solution-block h3 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .solution-block p {
+      color: var(--text-muted);
+      max-width: 600px;
+      margin: 0 auto;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .solution-block p strong { color: var(--accent-light); }
+
+    @media (min-width: 768px) {
+      .problema-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .problema-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* ================================================================
+       BENEFICIOS
+    ================================================================ */
+    #beneficios {
+      background: var(--bg-dark);
+    }
+
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+
+    .benefit-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 28px;
+      text-align: center;
+      transition: all var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .benefit-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0;
+      transition: opacity var(--transition);
+    }
+
+    .benefit-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .benefit-card:hover::after { opacity: 1; }
+
+    .benefit-icon {
+      width: 72px; height: 72px;
+      background: linear-gradient(135deg, rgba(230,126,34,0.2) 0%, rgba(243,156,18,0.1) 100%);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 24px;
+      font-size: 1.8rem;
+      color: var(--accent);
+      transition: transform var(--transition);
+    }
+
+    .benefit-card:hover .benefit-icon { transform: scale(1.1) rotate(-5deg); }
+
+    .benefit-card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-primary);
+    }
+
+    .benefit-card p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+    }
+
+    @media (min-width: 640px) {
+      .beneficios-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .beneficios-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* ================================================================
+       TEMARIO
+    ================================================================ */
+    #temario {
+      background: var(--bg-deep);
+    }
+
+    .temario-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      counter-reset: module;
+    }
+
+    .module-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .module-card:hover {
+      border-color: var(--accent);
+      box-shadow: 0 4px 20px rgba(230,126,34,0.15);
+    }
+
+    .module-header {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 24px 28px;
+      cursor: pointer;
+    }
+
+    .module-num {
+      flex-shrink: 0;
+      width: 48px; height: 48px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: #fff;
+    }
+
+    .module-info { flex: 1; }
+
+    .module-info h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .module-info p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    .module-toggle {
+      color: var(--accent);
+      font-size: 1rem;
+      transition: transform var(--transition);
+    }
+
+    .module-card.open .module-toggle { transform: rotate(180deg); }
+
+    .module-content {
+      display: none;
+      padding: 0 28px 24px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .module-card.open .module-content { display: block; }
+
+    .module-lessons {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 20px;
+    }
+
+    .module-lessons li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .module-lessons li i {
+      color: var(--accent);
+      font-size: 0.8rem;
+      flex-shrink: 0;
+    }
+
+    /* ================================================================
+       AUTORIDAD / INSTRUCTOR
+    ================================================================ */
+    #instructor {
+      background: var(--bg-dark);
+    }
+
+    .instructor-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 52px;
+      align-items: center;
+    }
+
+    .instructor-photo {
+      position: relative;
+      max-width: 400px;
+      margin: 0 auto;
+    }
+
+    .photo-frame {
+      width: 100%;
+      aspect-ratio: 1/1;
+      border-radius: 50%;
+      background: linear-gradient(160deg, var(--bg-card) 0%, var(--bg-deep) 100%);
+      border: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      box-shadow: 0 0 0 8px rgba(230,126,34,0.08), var(--shadow);
+    }
+
+    .photo-frame i {
+      font-size: 8rem;
+      color: var(--accent);
+      opacity: 0.5;
+    }
+
+    /* If user replaces with actual image */
+    .photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .instructor-badge-float {
+      position: absolute;
+      bottom: 20px; right: -10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: var(--shadow);
+    }
+
+    .instructor-badge-float i { color: var(--gold); font-size: 1.2rem; }
+
+    .instructor-badge-float .badge-text strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .instructor-badge-float .badge-text span {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .instructor-info .section-title { text-align: left; }
+
+    .instructor-bio {
+      font-size: 1rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 28px;
+    }
+
+    .instructor-credentials {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .credential-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .credential-item i {
+      color: var(--accent);
+      width: 20px;
+      text-align: center;
+    }
+
+    @media (min-width: 900px) {
+      .instructor-grid { grid-template-columns: 380px 1fr; }
+      .instructor-photo { max-width: none; }
+    }
+
+    /* ================================================================
+       TESTIMONIOS
+    ================================================================ */
+    #testimonios {
+      background: var(--bg-deep);
+    }
+
+    .testimonios-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .testimonio-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      position: relative;
+      transition: all var(--transition);
+    }
+
+    .testimonio-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: var(--accent);
+    }
+
+    .quote-mark {
+      font-size: 4rem;
+      line-height: 1;
+      color: var(--accent);
+      opacity: 0.3;
+      font-family: Georgia, serif;
+      position: absolute;
+      top: 16px; left: 24px;
+    }
+
+    .testimonio-text {
+      font-size: 0.97rem;
+      color: var(--text-muted);
+      line-height: 1.85;
+      margin-bottom: 24px;
+      padding-top: 20px;
+      font-style: italic;
+    }
+
+    .testimonio-author {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .author-avatar {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent), var(--accent-light));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .author-info strong {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .author-info span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .stars {
+      color: var(--gold);
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+
+    @media (min-width: 640px) {
+      .testimonios-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .testimonios-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    /* ================================================================
+       OFERTA & FORMULARIO
+    ================================================================ */
+    #oferta {
+      background: var(--bg-dark);
+    }
+
+    .oferta-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    /* Offer box */
+    .offer-box {
+      background: linear-gradient(160deg, var(--bg-card-alt) 0%, var(--bg-deep) 100%);
+      border: 2px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .offer-ribbon {
+      position: absolute;
+      top: 20px; right: -30px;
+      background: var(--accent);
+      color: #fff;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 6px 40px;
+      transform: rotate(35deg);
+      text-transform: uppercase;
+    }
+
+    .offer-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .offer-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .offer-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .offer-features li {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+    }
+
+    .offer-features li i {
+      color: var(--success);
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .offer-price {
+      text-align: center;
+      padding: 24px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 28px;
+    }
+
+    .price-old {
+      font-size: 1rem;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-bottom: 4px;
+    }
+
+    .price-current {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 3rem;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+    }
+
+    .price-current sup {
+      font-size: 1.5rem;
+      vertical-align: super;
+    }
+
+    .price-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .offer-guarantee {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      margin-top: 16px;
+    }
+
+    .offer-guarantee i { color: var(--success); }
+
+    /* Form box */
+    .form-box {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+    }
+
+    .form-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 8px;
+    }
+
+    .form-subtitle {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 28px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 14px 18px;
+      background: var(--bg-dark);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: var(--radius-sm);
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.95rem;
+      transition: border-color var(--transition), box-shadow var(--transition);
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(230,126,34,0.15);
+    }
+
+    .form-control::placeholder { color: rgba(160,170,181,0.5); }
+
+    select.form-control {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23e67e22' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 16px center;
+      padding-right: 44px;
+      cursor: pointer;
+    }
+
+    select.form-control option { background: var(--bg-dark); }
+
+    .form-btn {
+      width: 100%;
+      justify-content: center;
+      padding: 18px 32px;
+      font-size: 1rem;
+      border-radius: var(--radius-sm);
+    }
+
+    .form-notice {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      margin-top: 14px;
+    }
+
+    .form-notice i { color: var(--success); margin-right: 4px; }
+
+    /* Alert messages */
+    .alert {
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      margin-top: 16px;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .alert-success {
+      background: rgba(39,174,96,0.12);
+      border: 1px solid rgba(39,174,96,0.3);
+      color: #2ecc71;
+    }
+
+    .alert-error {
+      background: rgba(231,76,60,0.12);
+      border: 1px solid rgba(231,76,60,0.3);
+      color: #e74c3c;
+    }
+
+    .alert.show { display: block; }
+
+    @media (min-width: 960px) {
+      .oferta-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* ================================================================
+       FAQ
+    ================================================================ */
+    #faq {
+      background: var(--bg-deep);
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: border-color var(--transition);
+    }
+
+    .faq-item:hover, .faq-item.open {
+      border-color: var(--accent);
+    }
+
+    .faq-question {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 24px;
+      cursor: pointer;
+      gap: 16px;
+    }
+
+    .faq-question h3 {
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      flex: 1;
+    }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 32px; height: 32px;
+      border-radius: 50%;
+      background: rgba(230,126,34,0.1);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent);
+      font-size: 0.8rem;
+      transition: all var(--transition);
+    }
+
+    .faq-item.open .faq-icon {
+      background: var(--accent);
+      color: #fff;
+      transform: rotate(45deg);
+    }
+
+    .faq-answer {
+      display: none;
+      padding: 0 24px 22px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      line-height: 1.8;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+      padding-top: 18px;
+    }
+
+    /* ================================================================
+       CTA FINAL BANNER
+    ================================================================ */
+    #cta-final {
+      background: linear-gradient(135deg, #1a1e0f 0%, #1a252f 50%, #1f1205 100%);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+      padding: 80px 0;
+    }
+
+    #cta-final .section-title { margin-bottom: 16px; }
+    #cta-final .section-subtitle { margin: 0 auto 36px; }
+
+    /* ================================================================
+       FOOTER
+    ================================================================ */
+    footer {
+      background: var(--bg-deep);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 52px 0 32px;
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand .nav-logo {
+      font-size: 1.5rem;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .footer-brand p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      max-width: 300px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.78rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-primary);
+      margin-bottom: 18px;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .footer-links a:hover { color: var(--accent); }
+
+    .social-links {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .social-link {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: all var(--transition);
+    }
+
+    .social-link:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      transform: translateY(-3px);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      align-items: center;
+      text-align: center;
+    }
+
+    .footer-bottom p {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+    }
+
+    .footer-legal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .footer-legal a {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+
+    .footer-legal a:hover { color: var(--accent); }
+
+    @media (min-width: 640px) {
+      .footer-inner { grid-template-columns: repeat(2, 1fr); }
+      .footer-bottom { flex-direction: row; justify-content: space-between; text-align: left; }
+    }
+
+    @media (min-width: 960px) {
+      .footer-inner { grid-template-columns: 2fr 1fr 1fr 1fr; }
+    }
+
+    /* ================================================================
+       FLOATING CTA (mobile)
+    ================================================================ */
+    .floating-cta {
+      display: none;
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 900;
+      white-space: nowrap;
+      box-shadow: 0 8px 32px rgba(230,126,34,0.55);
+      animation: pulse-glow 2.5s ease-in-out infinite;
+    }
+
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 8px 32px rgba(230,126,34,0.45); }
+      50%       { box-shadow: 0 8px 48px rgba(230,126,34,0.75); }
+    }
+
+    @media (max-width: 768px) {
+      .floating-cta { display: inline-flex; }
+    }
+
+    /* ================================================================
+       SCROLL ANIMATIONS
+    ================================================================ */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* ================================================================
+       LOADING BUTTON STATE
+    ================================================================ */
+    .btn-loading {
+      pointer-events: none;
+      opacity: 0.75;
+    }
+
+    .btn-loading i { animation: spin 0.8s linear infinite; }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- ================================================================
+       NAVIGATION
+  ================================================================ -->
+  <nav id="navbar" role="navigation" aria-label="Navegación principal">
+    <div class="container nav-inner">
+      <a href="#hero" class="nav-logo">Simón<span>Mejías</span></a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#problema">El Método</a></li>
+        <li><a href="#temario">Temario</a></li>
+        <li><a href="#instructor">Instructor</a></li>
+        <li><a href="#testimonios">Alumnos</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+
+      <a href="#oferta" class="btn btn-primary nav-cta">
+        <i class="fa-solid fa-guitar"></i> Inscribirme
+      </a>
+
+      <button class="nav-hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Menú móvil">
+    <a href="#problema" onclick="closeMobileMenu()">El Método</a>
+    <a href="#temario" onclick="closeMobileMenu()">Temario</a>
+    <a href="#instructor" onclick="closeMobileMenu()">Instructor</a>
+    <a href="#testimonios" onclick="closeMobileMenu()">Alumnos</a>
+    <a href="#faq" onclick="closeMobileMenu()">FAQ</a>
+    <a href="#oferta" onclick="closeMobileMenu()">
+      <i class="fa-solid fa-guitar" style="color:var(--accent)"></i> Inscribirme al Curso
+    </a>
+  </div>
+
+  <!-- ================================================================
+       HERO
+  ================================================================ -->
+  <header id="hero" role="banner">
+    <div class="hero-bg"></div>
+    <div class="hero-strings"></div>
+
+    <div class="container hero-content">
+      <!-- Text -->
+      <div class="hero-text">
+        <div class="hero-badge">
+          <i class="fa-solid fa-music"></i>
+          Método validado por +500 alumnos
+        </div>
+
+        <h1>
+          Descubre el guitarrista<br>
+          <span>que llevas dentro:</span><br>
+          Aprende a tocar desde cero y a tu propio ritmo.
+        </h1>
+
+        <p class="hero-subtitle">
+          Clases estructuradas, técnicas prácticas y el repertorio que siempre quisiste tocar,
+          <strong style="color:var(--accent-light)">sin teorías aburridas.</strong>
+        </p>
+
+        <div class="hero-actions">
+          <a href="#oferta" class="btn btn-primary">
+            <i class="fa-solid fa-play"></i>
+            ¡Comienza Hoy Mismo!
+          </a>
+          <a href="#temario" class="btn btn-outline">
+            <i class="fa-solid fa-list"></i>
+            Ver Temario
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-number">+500</span>
+            <span class="stat-label">Alumnos activos</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">4.9★</span>
+            <span class="stat-label">Valoración media</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">20min</span>
+            <span class="stat-label">Práctica diaria</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">∞</span>
+            <span class="stat-label">Acceso de por vida</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Visual -->
+      <div class="hero-visual">
+        <div class="hero-photo-wrap">
+          <!--
+            INSTRUCCIÓN: Reemplaza el bloque .hero-photo-placeholder
+            con una etiqueta <img src="foto-simon.jpg" alt="Simón Mejías tocando guitarra" />
+          -->
+          <div class="hero-photo-placeholder">
+            <i class="fa-solid fa-guitar"></i>
+            <p>[ Foto de Simón Mejías ]</p>
+          </div>
+          <div class="hero-glow"></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================================================================
+       SECCIÓN: EL PROBLEMA
+  ================================================================ -->
+  <section id="problema" aria-labelledby="problema-title">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">¿Te identificas?</span>
+        <h2 class="section-title" id="problema-title">¿Te <span>suena familiar</span>?</h2>
+        <p class="section-subtitle">
+          Si alguna vez intentaste aprender guitarra y te rendiste, no fue tu culpa.
+          El problema era el método, no tú.
+        </p>
+      </div>
+
+      <div class="problema-grid">
+        <div class="pain-card fade-in">
+          <div class="pain-icon"><i class="fa-brands fa-youtube"></i></div>
+          <div>
+            <h3>El caos de YouTube</h3>
+            <p>Saltas de video en video sin un camino claro. Aprendes fragmentos sueltos que nunca se conectan entre sí.</p>
+          </div>
+        </div>
+
+        <div class="pain-card fade-in">
+          <div class="pain-icon"><i class="fa-solid fa-hand"></i></div>
+          <div>
+            <h3>Dedos que no responden</h3>
+            <p>Sientes que tus dedos son torpes, que los acordes suenan mal y que nunca lograrás esa agilidad que ves en otros.</p>
+          </div>
+        </div>
+
+        <div class="pain-card fade-in">
+          <div class="pain-icon"><i class="fa-solid fa-clock"></i></div>
+          <div>
+            <h3>Falta de tiempo</h3>
+            <p>Crees que necesitas horas de práctica diaria y que la guitarra no encaja en tu vida adulta y ocupada.</p>
+          </div>
+        </div>
+
+        <div class="pain-card fade-in">
+          <div class="pain-icon"><i class="fa-solid fa-book"></i></div>
+          <div>
+            <h3>Teoría interminable</h3>
+            <p>Las clases tradicionales te aburren con solfeo y lectura de partituras antes de que toques una sola nota.</p>
+          </div>
+        </div>
+
+        <div class="pain-card fade-in">
+          <div class="pain-icon"><i class="fa-solid fa-money-bill"></i></div>
+          <div>
+            <h3>Clases costosas</h3>
+            <p>Los profesores particulares cobran caro por hora y los horarios rígidos chocan con tu agenda diaria.</p>
+          </div>
+        </div>
+
+        <div class="pain-card fade-in">
+          <div class="pain-icon"><i class="fa-solid fa-circle-xmark"></i></div>
+          <div>
+            <h3>Avances invisibles</h3>
+            <p>Llevas semanas practicando pero no sientes que progresas. La motivación se desvanece rápido.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="solution-block fade-in" style="margin-top: 48px;">
+        <i class="fa-solid fa-lightbulb"></i>
+        <h3>La solución existe. Y es más simple de lo que crees.</h3>
+        <p>
+          Olvídate de la frustración. Nuestro método está diseñado para que veas
+          <strong>avances reales desde la primera semana</strong>, dedicando solo
+          <strong>20 minutos al día</strong>. Sin teoría inútil, sin rigideces horarias,
+          con canciones que realmente te emocionan.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       SECCIÓN: BENEFICIOS
+  ================================================================ -->
+  <section id="beneficios" aria-labelledby="beneficios-title">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">¿Por qué elegir este curso?</span>
+        <h2 class="section-title" id="beneficios-title">Lo que <span>lograrás</span> con este curso</h2>
+        <p class="section-subtitle">
+          Diseñado para que avances rápido y disfrutes cada paso del proceso,
+          sin importar tu punto de partida.
+        </p>
+      </div>
+
+      <div class="beneficios-grid">
+        <div class="benefit-card fade-in">
+          <div class="benefit-icon"><i class="fa-solid fa-guitar"></i></div>
+          <h3>Método 100% Práctico</h3>
+          <p>Tocas desde el primer día. Cada lección está diseñada para que tus manos aprendan haciendo, no memorizando teoría sin contexto.</p>
+        </div>
+
+        <div class="benefit-card fade-in">
+          <div class="benefit-icon"><i class="fa-solid fa-calendar-check"></i></div>
+          <h3>Flexibilidad Total</h3>
+          <p>Aprende cuando y donde quieras. El curso es 100% online, a tu ritmo, sin fechas de entrega ni horarios fijos que seguir.</p>
+        </div>
+
+        <div class="benefit-card fade-in">
+          <div class="benefit-icon"><i class="fa-solid fa-headset"></i></div>
+          <h3>Apoyo Continuo</h3>
+          <p>No estarás solo. Tienes acceso a la comunidad privada y a sesiones de preguntas y respuestas en vivo con Simón.</p>
+        </div>
+
+        <div class="benefit-card fade-in">
+          <div class="benefit-icon"><i class="fa-solid fa-music"></i></div>
+          <h3>Repertorio Real</h3>
+          <p>Aprende las canciones que siempre quisiste tocar. Nada de ejercicios aburridos: música de verdad desde el inicio.</p>
+        </div>
+
+        <div class="benefit-card fade-in">
+          <div class="benefit-icon"><i class="fa-solid fa-infinity"></i></div>
+          <h3>Acceso de Por Vida</h3>
+          <p>Paga una vez y accede para siempre, incluyendo actualizaciones futuras del contenido sin costo adicional.</p>
+        </div>
+
+        <div class="benefit-card fade-in">
+          <div class="benefit-icon"><i class="fa-solid fa-shield-halved"></i></div>
+          <h3>Garantía de Satisfacción</h3>
+          <p>Si en 30 días no estás satisfecho con tu progreso, te devolvemos el 100% de tu inversión. Sin preguntas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       SECCIÓN: TEMARIO
+  ================================================================ -->
+  <section id="temario" aria-labelledby="temario-title">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Contenido del Curso</span>
+        <h2 class="section-title" id="temario-title">Un camino <span>paso a paso</span> hacia el dominio de la guitarra</h2>
+        <p class="section-subtitle">
+          Cuatro módulos progresivos que te llevan desde no saber nada hasta tocar tu primera canción completa.
+        </p>
+      </div>
+
+      <div class="temario-list" role="list">
+
+        <!-- Módulo 1 -->
+        <article class="module-card open fade-in" role="listitem">
+          <div class="module-header" onclick="toggleModule(this)" role="button" aria-expanded="true">
+            <div class="module-num">01</div>
+            <div class="module-info">
+              <h3>Primeros Pasos: Tu Base Sólida</h3>
+              <p>6 lecciones · Duración estimada: 1 semana</p>
+            </div>
+            <i class="fa-solid fa-chevron-down module-toggle"></i>
+          </div>
+          <div class="module-content">
+            <ul class="module-lessons">
+              <li><i class="fa-solid fa-circle-check"></i> Partes de la guitarra y cómo afinarla</li>
+              <li><i class="fa-solid fa-circle-check"></i> Postura correcta y ergonomía para evitar lesiones</li>
+              <li><i class="fa-solid fa-circle-check"></i> Tus primeros 3 acordes: Am, Em y G</li>
+              <li><i class="fa-solid fa-circle-check"></i> Técnica de rasgueo básico (strumming)</li>
+              <li><i class="fa-solid fa-circle-check"></i> Primera canción completa con pocos acordes</li>
+              <li><i class="fa-solid fa-circle-check"></i> Rutina de calentamiento de 5 minutos</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Módulo 2 -->
+        <article class="module-card fade-in" role="listitem">
+          <div class="module-header" onclick="toggleModule(this)" role="button" aria-expanded="false">
+            <div class="module-num">02</div>
+            <div class="module-info">
+              <h3>Acordes y Ritmo: Construyendo Tu Vocabulario</h3>
+              <p>8 lecciones · Duración estimada: 2 semanas</p>
+            </div>
+            <i class="fa-solid fa-chevron-down module-toggle"></i>
+          </div>
+          <div class="module-content">
+            <ul class="module-lessons">
+              <li><i class="fa-solid fa-circle-check"></i> Los 7 acordes esenciales para cualquier canción</li>
+              <li><i class="fa-solid fa-circle-check"></i> Transiciones fluidas entre acordes</li>
+              <li><i class="fa-solid fa-circle-check"></i> Patrones de rasgueo: 3 ritmos fundamentales</li>
+              <li><i class="fa-solid fa-circle-check"></i> Introducción al fingerpicking</li>
+              <li><i class="fa-solid fa-circle-check"></i> Cómo leer diagramas de acordes y tablaturas</li>
+              <li><i class="fa-solid fa-circle-check"></i> 3 canciones del repertorio popular</li>
+              <li><i class="fa-solid fa-circle-check"></i> Ejercicios de independencia de dedos</li>
+              <li><i class="fa-solid fa-circle-check"></i> Práctica con metrónomo y sentido del pulso</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Módulo 3 -->
+        <article class="module-card fade-in" role="listitem">
+          <div class="module-header" onclick="toggleModule(this)" role="button" aria-expanded="false">
+            <div class="module-num">03</div>
+            <div class="module-info">
+              <h3>Técnica y Expresividad: Sonando Como un Músico</h3>
+              <p>7 lecciones · Duración estimada: 2 semanas</p>
+            </div>
+            <i class="fa-solid fa-chevron-down module-toggle"></i>
+          </div>
+          <div class="module-content">
+            <ul class="module-lessons">
+              <li><i class="fa-solid fa-circle-check"></i> Acordes con cejilla (barre chords) sin frustración</li>
+              <li><i class="fa-solid fa-circle-check"></i> Introducción a escalas: pentatónica menor</li>
+              <li><i class="fa-solid fa-circle-check"></i> Técnicas de sonido: hammer-on, pull-off y slides</li>
+              <li><i class="fa-solid fa-circle-check"></i> Cómo darle dinámica y emoción a tu toque</li>
+              <li><i class="fa-solid fa-circle-check"></i> Riffs y solos sencillos de canciones icónicas</li>
+              <li><i class="fa-solid fa-circle-check"></i> Improvisación básica sobre acordes</li>
+              <li><i class="fa-solid fa-circle-check"></i> Grabación y autoevaluación de tu progreso</li>
+            </ul>
+          </div>
+        </article>
+
+        <!-- Módulo 4 -->
+        <article class="module-card fade-in" role="listitem">
+          <div class="module-header" onclick="toggleModule(this)" role="button" aria-expanded="false">
+            <div class="module-num">04</div>
+            <div class="module-info">
+              <h3>Tu Primer Repertorio Completo</h3>
+              <p>6 lecciones · Duración estimada: 1 semana</p>
+            </div>
+            <i class="fa-solid fa-chevron-down module-toggle"></i>
+          </div>
+          <div class="module-content">
+            <ul class="module-lessons">
+              <li><i class="fa-solid fa-circle-check"></i> 5 canciones completas de distintos géneros</li>
+              <li><i class="fa-solid fa-circle-check"></i> Cómo aprender cualquier canción nueva tú solo</li>
+              <li><i class="fa-solid fa-circle-check"></i> Tocar en público: gestión del miedo escénico</li>
+              <li><i class="fa-solid fa-circle-check"></i> Composición: crea tu primera canción original</li>
+              <li><i class="fa-solid fa-circle-check"></i> Mantenimiento de tu guitarra en casa</li>
+              <li><i class="fa-solid fa-circle-check"></i> Hoja de ruta para seguir creciendo por tu cuenta</li>
+            </ul>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       SECCIÓN: AUTORIDAD / INSTRUCTOR
+  ================================================================ -->
+  <section id="instructor" aria-labelledby="instructor-title">
+    <div class="container">
+      <div class="instructor-grid">
+
+        <!-- Foto -->
+        <div class="instructor-photo fade-in">
+          <div class="photo-frame">
+            <!--
+              INSTRUCCIÓN: Reemplaza el ícono con:
+              <img src="simon-mejias.jpg" alt="Simón Mejías, guitarrista e instructor" />
+            -->
+            <i class="fa-solid fa-user"></i>
+          </div>
+          <div class="instructor-badge-float">
+            <i class="fa-solid fa-award"></i>
+            <div class="badge-text">
+              <strong>+10 años</strong>
+              <span>de experiencia docente</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Info -->
+        <div class="instructor-info fade-in">
+          <span class="section-tag">Tu Instructor</span>
+          <h2 class="section-title" id="instructor-title">¿Quién te <span>acompañará</span> en este viaje?</h2>
+
+          <p class="instructor-bio">
+            Hola, soy <strong style="color:var(--text-primary)">Simón Mejías</strong>. Llevo años transmitiendo la pasión por la música
+            y ayudando a personas de todas las edades a perderle el miedo a la guitarra.
+          </p>
+          <p class="instructor-bio">
+            Lo que me diferencia no es solo conocer la técnica, sino saber <em>explicarla</em>.
+            Entiendo la frustración del principiante porque yo también la viví. Por eso diseñé
+            un método que elimina la curva de aprendizaje dolorosa y te da resultados visibles desde el día uno.
+          </p>
+          <p class="instructor-bio">
+            He formado a músicos aficionados que hoy tocan en sus comunidades, en eventos y hasta
+            para su propia satisfacción personal. Ese es el mejor premio que un maestro puede recibir.
+          </p>
+
+          <div class="instructor-credentials">
+            <div class="credential-item">
+              <i class="fa-solid fa-graduation-cap"></i>
+              <span>Licenciado en Música con especialidad en guitarra clásica y popular</span>
+            </div>
+            <div class="credential-item">
+              <i class="fa-solid fa-users"></i>
+              <span>Más de 500 alumnos formados presencial y online</span>
+            </div>
+            <div class="credential-item">
+              <i class="fa-solid fa-microphone-lines"></i>
+              <span>Guitarrista activo en conciertos y grabaciones de estudio</span>
+            </div>
+            <div class="credential-item">
+              <i class="fa-solid fa-star"></i>
+              <span>Valoración promedio de 4.9/5 en más de 200 reseñas</span>
+            </div>
+          </div>
+
+          <a href="#oferta" class="btn btn-primary">
+            <i class="fa-solid fa-guitar"></i>
+            Aprender con Simón
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       SECCIÓN: TESTIMONIOS
+  ================================================================ -->
+  <section id="testimonios" aria-labelledby="testimonios-title">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Casos Reales</span>
+        <h2 class="section-title" id="testimonios-title">Lo que dicen <span>nuestros alumnos</span></h2>
+        <p class="section-subtitle">
+          Personas reales que decidieron empezar y nunca miraron atrás.
+        </p>
+      </div>
+
+      <div class="testimonios-grid">
+
+        <article class="testimonio-card fade-in">
+          <span class="quote-mark">"</span>
+          <div class="stars">★★★★★</div>
+          <p class="testimonio-text">
+            Llevo toda la vida queriendo aprender guitarra y siempre me rendí a los dos meses.
+            Con Simón llegué al módulo 4 sin siquiera darme cuenta. Su forma de enseñar hace que
+            todo parezca posible. ¡Ya toco tres canciones completas!
+          </p>
+          <div class="testimonio-author">
+            <div class="author-avatar">CM</div>
+            <div class="author-info">
+              <strong>Carlos M.</strong>
+              <span>Diseñador gráfico, 34 años · Bogotá, Colombia</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonio-card fade-in">
+          <span class="quote-mark">"</span>
+          <div class="stars">★★★★★</div>
+          <p class="testimonio-text">
+            Pensé que era demasiado mayor para aprender algo nuevo. Empecé con cero conocimientos
+            y en 6 semanas ya tocaba la canción que le dediqué a mi hija en su cumpleaños.
+            Ella lloró de emoción. Simón no solo te enseña guitarra, te cambia la vida.
+          </p>
+          <div class="testimonio-author">
+            <div class="author-avatar">LG</div>
+            <div class="author-info">
+              <strong>Laura G.</strong>
+              <span>Profesora de primaria, 47 años · Buenos Aires, Argentina</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="testimonio-card fade-in">
+          <span class="quote-mark">"</span>
+          <div class="stars">★★★★★</div>
+          <p class="testimonio-text">
+            Intenté con apps, con YouTube y con un profesor presencial que me aburría hasta las
+            lágrimas. Nada funcionó hasta este curso. Los 20 minutos diarios son perfectos para
+            mi agenda y los resultados son increíbles. 100% recomendado.
+          </p>
+          <div class="testimonio-author">
+            <div class="author-avatar">MR</div>
+            <div class="author-info">
+              <strong>Miguel R.</strong>
+              <span>Ingeniero, 29 años · Ciudad de México</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       SECCIÓN: OFERTA Y FORMULARIO
+  ================================================================ -->
+  <section id="oferta" aria-labelledby="oferta-title">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">¡Oferta de Lanzamiento!</span>
+        <h2 class="section-title" id="oferta-title">Todo listo para <span>empezar a tocar</span></h2>
+        <p class="section-subtitle">
+          Únete hoy y accede a todos los recursos antes de que el precio especial desaparezca.
+        </p>
+      </div>
+
+      <div class="oferta-grid">
+
+        <!-- Offer box -->
+        <div class="offer-box fade-in">
+          <div class="offer-ribbon">Oferta</div>
+
+          <p class="offer-title">Curso Completo de Guitarra</p>
+          <p class="offer-subtitle">con Simón Mejías · Acceso inmediato</p>
+
+          <ul class="offer-features">
+            <li><i class="fa-solid fa-circle-check"></i> +27 lecciones en video HD, disponibles al instante</li>
+            <li><i class="fa-solid fa-circle-check"></i> Tablaturas y materiales descargables de cada módulo</li>
+            <li><i class="fa-solid fa-circle-check"></i> Acceso a la comunidad privada de alumnos</li>
+            <li><i class="fa-solid fa-circle-check"></i> Sesiones mensuales en vivo con Simón (Q&A)</li>
+            <li><i class="fa-solid fa-circle-check"></i> Actualizaciones futuras sin costo adicional</li>
+            <li><i class="fa-solid fa-circle-check"></i> Acceso de por vida desde cualquier dispositivo</li>
+            <li><i class="fa-solid fa-circle-check"></i> Garantía de devolución de 30 días sin preguntas</li>
+          </ul>
+
+          <div class="offer-price">
+            <p class="price-old">Precio regular: $197 USD</p>
+            <p class="price-current"><sup>$</sup>97<sup style="font-size:1.2rem"> USD</sup></p>
+            <p class="price-note">Precio de lanzamiento · Pago único · Sin mensualidades</p>
+          </div>
+
+          <div class="offer-guarantee">
+            <i class="fa-solid fa-shield-halved fa-lg"></i>
+            <span>Garantía total de 30 días. Si no ves resultados, te devolvemos cada centavo.</span>
+          </div>
+        </div>
+
+        <!-- Form box -->
+        <div class="form-box fade-in">
+          <p class="form-title">¡Reserva tu lugar ahora!</p>
+          <p class="form-subtitle">Completa el formulario y accede al curso de inmediato.</p>
+
+          <form id="inscripcionForm" novalidate>
+            <div class="form-group">
+              <label for="nombre">Tu Nombre Completo</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                class="form-control"
+                placeholder="Ej: Juan Pérez"
+                required
+                autocomplete="name"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="email">Correo Electrónico</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-control"
+                placeholder="tu@correo.com"
+                required
+                autocomplete="email"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="nivel">Nivel y Tipo de Guitarra</label>
+              <select id="nivel" name="nivel" class="form-control" required>
+                <option value="" disabled selected>— Selecciona tu nivel / guitarra —</option>
+                <optgroup label="Nivel">
+                  <option value="principiante-absoluto">Principiante absoluto (nunca toqué)</option>
+                  <option value="principiante-basico">Principiante con nociones básicas</option>
+                  <option value="intermedio">Nivel intermedio (conozco algunos acordes)</option>
+                </optgroup>
+                <optgroup label="Tipo de Guitarra">
+                  <option value="acustica">Tengo guitarra acústica</option>
+                  <option value="clasica">Tengo guitarra clásica / española</option>
+                  <option value="electrica">Tengo guitarra eléctrica</option>
+                  <option value="sin-guitarra">Aún no tengo guitarra</option>
+                </optgroup>
+              </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary form-btn" id="submitBtn">
+              <i class="fa-solid fa-lock"></i>
+              Inscribirme al Curso Ahora
+            </button>
+
+            <p class="form-notice">
+              <i class="fa-solid fa-shield-halved"></i>
+              Pago 100% seguro · Tus datos están protegidos · Sin spam
+            </p>
+
+            <div class="alert alert-success" id="alertSuccess" role="alert"></div>
+            <div class="alert alert-error" id="alertError" role="alert"></div>
+          </form>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       SECCIÓN: FAQ
+  ================================================================ -->
+  <section id="faq" aria-labelledby="faq-title">
+    <div class="container">
+      <div class="section-header fade-in">
+        <span class="section-tag">Resolvemos tus dudas</span>
+        <h2 class="section-title" id="faq-title">Preguntas <span>Frecuentes</span></h2>
+        <p class="section-subtitle">
+          Si algo no está claro, aquí encontrarás la respuesta. Si no, escríbenos.
+        </p>
+      </div>
+
+      <div class="faq-list fade-in" role="list">
+
+        <div class="faq-item open" role="listitem">
+          <div class="faq-question" onclick="toggleFaq(this)" role="button" aria-expanded="true">
+            <h3>¿Necesito saber música o leer partituras para tomar el curso?</h3>
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            No, para nada. El curso está diseñado desde cero absoluto. No necesitas saber leer música,
+            conocer teoría musical ni haber tocado ningún instrumento antes. Empezamos desde
+            "¿cómo se toma la guitarra?" y avanzamos de forma progresiva y práctica.
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <div class="faq-question" onclick="toggleFaq(this)" role="button" aria-expanded="false">
+            <h3>¿Qué guitarra necesito? ¿Sirve cualquier tipo?</h3>
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            Sí, el método funciona con guitarra acústica, clásica o eléctrica. Si aún no tienes una,
+            en el primer módulo te orientamos sobre cómo elegir tu primer instrumento sin gastar de más.
+            No necesitas una guitarra cara para empezar.
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <div class="faq-question" onclick="toggleFaq(this)" role="button" aria-expanded="false">
+            <h3>¿Cuánto tiempo por día necesito dedicarle?</h3>
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            Con solo <strong>20 minutos al día</strong> obtienes resultados notables. El curso está
+            estructurado en sesiones cortas y enfocadas, ideales para personas con agendas ocupadas.
+            La consistencia diaria importa más que las horas.
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <div class="faq-question" onclick="toggleFaq(this)" role="button" aria-expanded="false">
+            <h3>¿El acceso tiene fecha de vencimiento?</h3>
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            No. Una vez que te inscribes, el acceso es de <strong>por vida</strong>. Puedes avanzar
+            a tu ritmo, volver a ver las lecciones cuantas veces quieras y acceder a todas las
+            actualizaciones futuras del contenido sin costo adicional.
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <div class="faq-question" onclick="toggleFaq(this)" role="button" aria-expanded="false">
+            <h3>¿Qué pasa si el curso no es para mí?</h3>
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            Tienes <strong>30 días de garantía total</strong>. Si por cualquier razón sientes que
+            el curso no cumplió tus expectativas, escríbenos y te devolvemos el 100% de tu dinero.
+            Sin preguntas, sin burocracia, sin letra pequeña.
+          </div>
+        </div>
+
+        <div class="faq-item" role="listitem">
+          <div class="faq-question" onclick="toggleFaq(this)" role="button" aria-expanded="false">
+            <h3>¿Puedo interactuar con Simón durante el curso?</h3>
+            <div class="faq-icon"><i class="fa-solid fa-plus"></i></div>
+          </div>
+          <div class="faq-answer">
+            Sí. Todos los alumnos tienen acceso a la comunidad privada donde Simón responde dudas
+            regularmente. Además, cada mes se realizan sesiones en vivo de preguntas y respuestas
+            donde puedes consultarle directamente sobre tu progreso.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       CTA FINAL
+  ================================================================ -->
+  <section id="cta-final">
+    <div class="container">
+      <div class="fade-in">
+        <span class="section-tag">El momento es ahora</span>
+        <h2 class="section-title">Tu guitarra lleva tiempo esperándote.<br><span>¿A qué esperas?</span></h2>
+        <p class="section-subtitle">
+          Únete a más de 500 personas que ya decidieron dejar de esperar el momento perfecto
+          y empezaron a crear música hoy.
+        </p>
+        <a href="#oferta" class="btn btn-primary" style="font-size:1.05rem; padding: 18px 40px;">
+          <i class="fa-solid fa-play"></i>
+          ¡Comienza Hoy Mismo!
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================
+       FOOTER
+  ================================================================ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-inner">
+
+        <div class="footer-brand">
+          <span class="nav-logo">Simón<span>Mejías</span></span>
+          <p>Guitarrista profesional e instructor apasionado. Más de 500 alumnos formados en todo el mundo hispanohablante.</p>
+          <div class="social-links">
+            <a href="#" class="social-link" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="#" class="social-link" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="#" class="social-link" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
+            <a href="#" class="social-link" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h4>Curso</h4>
+          <ul class="footer-links">
+            <li><a href="#beneficios">¿Por qué elegirlo?</a></li>
+            <li><a href="#temario">Temario completo</a></li>
+            <li><a href="#instructor">Sobre Simón</a></li>
+            <li><a href="#testimonios">Testimonios</a></li>
+            <li><a href="#oferta">Precios y oferta</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Soporte</h4>
+          <ul class="footer-links">
+            <li><a href="#faq">Preguntas frecuentes</a></li>
+            <li><a href="mailto:soporte@simonmejias.com">Contacto</a></li>
+            <li><a href="#">Comunidad privada</a></li>
+            <li><a href="#">Acceder al curso</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal</h4>
+          <ul class="footer-links">
+            <li><a href="#">Política de Privacidad</a></li>
+            <li><a href="#">Términos y Condiciones</a></li>
+            <li><a href="#">Política de Reembolso</a></li>
+            <li><a href="#">Aviso de Cookies</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2024 Simón Mejías · Todos los derechos reservados</p>
+        <div class="footer-legal">
+          <a href="#">Privacidad</a>
+          <a href="#">Términos</a>
+          <a href="#">Reembolsos</a>
+          <a href="#">Cookies</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating CTA (mobile) -->
+  <a href="#oferta" class="btn btn-primary floating-cta">
+    <i class="fa-solid fa-guitar"></i> ¡Inscribirme Ahora!
+  </a>
+
+  <!-- ================================================================
+       JAVASCRIPT
+  ================================================================ -->
+  <script>
+    /* ----------------------------------------------------------------
+       MOBILE MENU
+    ---------------------------------------------------------------- */
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = mobileMenu.classList.toggle('open');
+      hamburger.setAttribute('aria-expanded', isOpen);
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', false);
+    }
+
+    /* ----------------------------------------------------------------
+       ACCORDION: TEMARIO MÓDULOS
+    ---------------------------------------------------------------- */
+    function toggleModule(header) {
+      const card = header.parentElement;
+      const isOpen = card.classList.toggle('open');
+      header.setAttribute('aria-expanded', isOpen);
+    }
+
+    /* ----------------------------------------------------------------
+       ACCORDION: FAQ
+    ---------------------------------------------------------------- */
+    function toggleFaq(questionEl) {
+      const item = questionEl.parentElement;
+      const isOpen = item.classList.toggle('open');
+      questionEl.setAttribute('aria-expanded', isOpen);
+    }
+
+    /* ----------------------------------------------------------------
+       SCROLL FADE-IN (IntersectionObserver)
+    ---------------------------------------------------------------- */
+    const fadeEls = document.querySelectorAll('.fade-in');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry, i) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => entry.target.classList.add('visible'), i * 80);
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12 }
+    );
+    fadeEls.forEach(el => observer.observe(el));
+
+    /* ----------------------------------------------------------------
+       FORM SUBMISSION → Backend API
+    ---------------------------------------------------------------- */
+    const form         = document.getElementById('inscripcionForm');
+    const submitBtn    = document.getElementById('submitBtn');
+    const alertSuccess = document.getElementById('alertSuccess');
+    const alertError   = document.getElementById('alertError');
+
+    function showAlert(el, message) {
+      el.textContent = message;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 6000);
+    }
+
+    function setLoading(loading) {
+      if (loading) {
+        submitBtn.classList.add('btn-loading');
+        submitBtn.innerHTML = '<i class="fa-solid fa-spinner"></i> Procesando…';
+      } else {
+        submitBtn.classList.remove('btn-loading');
+        submitBtn.innerHTML = '<i class="fa-solid fa-lock"></i> Inscribirme al Curso Ahora';
+      }
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      alertSuccess.classList.remove('show');
+      alertError.classList.remove('show');
+
+      const nombre = document.getElementById('nombre').value.trim();
+      const email  = document.getElementById('email').value.trim();
+      const nivel  = document.getElementById('nivel').value;
+
+      /* Client-side validation */
+      if (!nombre || !email || !nivel) {
+        showAlert(alertError, '⚠ Por favor, completa todos los campos antes de continuar.');
+        return;
+      }
+
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailRegex.test(email)) {
+        showAlert(alertError, '⚠ El formato del correo electrónico no es válido.');
+        return;
+      }
+
+      setLoading(true);
+
+      try {
+        const response = await fetch('/api/inscripcion', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ nombre, email, nivel })
+        });
+
+        const data = await response.json();
+
+        if (response.ok) {
+          showAlert(alertSuccess, `✓ ${data.mensaje}`);
+          form.reset();
+          /* Scroll to success message */
+          alertSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          showAlert(alertError, `⚠ ${data.error || 'Ocurrió un error. Intenta de nuevo.'}`);
+        }
+      } catch (err) {
+        showAlert(alertError, '⚠ No pudimos conectar con el servidor. Verifica tu conexión e intenta de nuevo.');
+      } finally {
+        setLoading(false);
+      }
+    });
+
+    /* ----------------------------------------------------------------
+       FLOATING CTA: Hide when #oferta is visible
+    ---------------------------------------------------------------- */
+    const ofertaSection = document.getElementById('oferta');
+    const floatingCta   = document.querySelector('.floating-cta');
+
+    const ofertaObserver = new IntersectionObserver(
+      ([entry]) => {
+        floatingCta.style.display = entry.isIntersecting ? 'none' : '';
+      },
+      { threshold: 0.1 }
+    );
+    ofertaObserver.observe(ofertaSection);
+  </script>
+
+</body>
+</html>
